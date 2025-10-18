@@ -1,8 +1,347 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-body {
+:root {
+  /* Gelora/Lighter Color System */
+  --black: #000000;
+  --near-black: #0a0a0a;
+  --dark-gray: #1a1a1a;
+  --medium-gray: #2a2a2a;
+  --light-gray: #3a3a3a;
+  
+  /* Terminal Green (Matrix aesthetic) */
+  --green-primary: #00ff41;
+  --green-dark: #00cc33;
+  --green-dim: #004d1a;
+  
+  /* Error/Negative Red */
+  --red-primary: #ff0040;
+  --red-dark: #cc0033;
+  --red-dim: #4d001a;
+  
+  /* Warning/Neutral */
+  --yellow-primary: #ffff00;
+  --yellow-dark: #cccc00;
+  --yellow-dim: #4d4d00;
+  
+  /* Text Hierarchy */
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --text-tertiary: #707070;
+  --text-quaternary: #505050;
+  
+  /* Data Visualization */
+  --positive: #00ff41;
+  --negative: #ff0040;
+  --neutral: #ffff00;
+  --warning: #ff9500;
+  
+  /* Typography */
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+  
+  /* Font Sizes */
+  --text-xs: 10px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 32px;
+  --text-4xl: 48px;
+  
+  /* Line Heights */
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --leading-loose: 1.8;
+  
+  /* Letter Spacing */
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.05em;
+}
+
+* {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-mono);
+  background-color: var(--black);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: var(--leading-normal);
+}
+
+/* Terminal Components */
+.terminal-card {
+  background: var(--near-black);
+  border: 1px solid var(--medium-gray);
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+}
+
+.terminal-header {
+  background: var(--dark-gray);
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--medium-gray);
+  font-size: var(--text-sm);
+  color: var(--green-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.terminal-prompt {
+  color: var(--green-primary);
+  font-weight: 600;
+}
+
+.terminal-cursor {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.terminal-body {
+  padding: 16px;
+  color: var(--text-primary);
+  font-size: var(--text-base);
+}
+
+/* Data Components */
+.data-ticker {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  background: var(--dark-gray);
+  border-left: 2px solid transparent;
+  transition: border-color 0.2s ease;
+  font-family: var(--font-mono);
+}
+
+.data-ticker:hover {
+  border-left-color: var(--green-primary);
+}
+
+.ticker-label {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.ticker-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ticker-change {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.ticker-change.positive {
+  color: var(--positive);
+}
+
+.ticker-change.negative {
+  color: var(--negative);
+}
+
+/* Status Components */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--dark-gray);
+  border: 1px solid var(--medium-gray);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: pulse-dot 2s infinite;
+}
+
+.status-dot.active {
+  background: var(--green-primary);
+}
+
+.status-dot.inactive {
+  background: var(--text-tertiary);
+}
+
+.status-dot.warning {
+  background: var(--warning);
+}
+
+.status-dot.error {
+  background: var(--negative);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Matrix Effects */
+.matrix-bg {
+  position: absolute;
+  inset: 0;
+  background: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      var(--dark-gray) 2px,
+      var(--dark-gray) 4px
+    );
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--green-primary) 50%,
+    transparent 100%
+  );
+  animation: scan 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100vh); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Data Update Flash */
+@keyframes flash {
+  0%, 100% { background: transparent; }
+  50% { background: var(--green-primary); opacity: 0.1; }
+}
+
+.data-updated {
+  animation: flash 0.3s ease-out;
+}
+
+/* Typography */
+.typing-text {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typing 2s steps(40) forwards;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* Command Input */
+.command-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--near-black);
+  border: 1px solid var(--medium-gray);
+  font-family: var(--font-mono);
+}
+
+.command-input:focus-within {
+  border-color: var(--green-primary);
+}
+
+.command-field {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+}
+
+.command-field::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* Metrics Grid */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1px;
+  background: var(--medium-gray);
+  border: 1px solid var(--medium-gray);
+}
+
+.metric-cell {
+  background: var(--near-black);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metric-label {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.metric-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  color: var(--green-primary);
+}
+
+.metric-description {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  line-height: var(--leading-normal);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dark-gray);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--green-primary);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--green-dark);
 }

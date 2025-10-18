@@ -4,6 +4,7 @@ import { AbstractWalletProvider } from '@abstract-foundation/agw-react';
 import { abstractTestnet } from 'viem/chains';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { type ReactNode } from 'react';
+import { WebSocketProvider } from './websocketProvider';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -19,7 +20,9 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <AbstractWalletProvider chain={abstractTestnet}>
-        {children}
+        <WebSocketProvider>
+          {children}
+        </WebSocketProvider>
       </AbstractWalletProvider>
     </QueryClientProvider>
   );
